@@ -192,7 +192,7 @@ test('Dimensional Rift gef_fild12 combines the mjo_wst01 and ra_pol01 monsters a
 });
 test('EP20 has nine complete maps with normal official counts, weighted stats and local images',()=>{
   assert.equal(EP20_MAPS.length,9);
-  assert.equal(MAPS.length,150);
+  assert.equal(MAPS.length,154);
   const depth=map('bl_depth1');
   assert.equal(depth.min,250);assert.equal(depth.monsters.length,16);
   assert.equal(depth.amount,depth.monsters.reduce((s,x)=>s+x.amount,0));
@@ -244,8 +244,55 @@ test('All event/level combinations produce finite values and retain source data'
     for(const key of ['eventBaseExp','baseAfterPenalty','finalPerKill','yieldPct','finalAreaScore'])assert.ok(Number.isFinite(result[key]),`${e?.name}/${m.code}/${key}`);
   }
   assert.equal(JSON.stringify(MAPS),before);
-  assert.equal(SPOTLIGHT_EVENTS.length,13);
+  assert.equal(SPOTLIGHT_EVENTS.length,14);
   for(const e of SPOTLIGHT_EVENTS)assert.ok(fs.existsSync(path.join(root,e.image)));
+});
+test('December event crosses New Year at the Thai maintenance boundaries',()=>{
+  const e=SPOTLIGHT_EVENTS.find(x=>x.id==='2026-12-17_triple_exp_double_monster');
+  assert.ok(e);
+  const active=iso=>activeSpotlight(SPOTLIGHT_EVENTS,new Date(iso));
+  assert.equal(active('2026-12-17T11:59:59+07:00'),null);
+  assert.equal(active('2026-12-17T12:00:00+07:00'),e);
+  assert.equal(active('2027-01-13T05:59:59+07:00'),e);
+  assert.equal(active('2027-01-13T06:00:00+07:00'),null);
+  const page=fs.readFileSync(path.join(root,e.image),'utf8');
+  const images=Array.from(page.matchAll(/<img [^>]*src="([^"]+)"/g),x=>x[1]);
+  assert.equal(images.length,3);
+  for(const file of images)assert.ok(fs.existsSync(path.join(root,path.dirname(e.image),file)));
+});
+test('December GGT table covers 80 monsters without changing the ten disputed bases',()=>{
+  const e=SPOTLIGHT_EVENTS.find(x=>x.id==='2026-12-17_triple_exp_double_monster');
+  assert.equal(e.rules.length,79);
+  let triples=0,doubles=0;
+  for(const r of e.rules){
+    const m=map(r.map),matched=m.monsters.filter(b=>spotlightRule(m,b,e)===r);
+    assert.equal(matched.length,r.name==='Deleter'?2:1,r.name);
+    const factor=r.level<=215?3:2;
+    assert.equal(r.eventExp,r.normalExp*factor);
+    assert.equal(r.eventJobExp,r.normalJobExp*factor);
+    for(const b of matched){
+      assert.equal(b.level,r.level);
+      assert.equal(monsterEventExp(m,b,e),r.eventExp);
+      assert.equal(b.baseExp!==r.normalExp,!!r.keepBase);
+      if(factor===3)triples++;else doubles++;
+    }
+  }
+  assert.deepEqual([triples,doubles],[57,23]);
+  assert.equal(e.rules.filter(r=>r.keepBase).length,10);
+  for(const [code,name,base,boost] of [
+    ['ant_d02_i','Diligent Andre',80476,288423],['bl_ice','Rhyncho of Prairie',1386181,2677894],
+    ['ra_pol01','Deadsera',995893,3983572],['mjo_wst01','Punch Bug',999230,3996920]
+  ]){
+    const m=map(code),b=m.monsters.find(x=>x.name===name);
+    assert.equal(monsterEventExp(m,b,null),base);
+    assert.equal(monsterEventExp(m,b,e),boost);
+  }
+  for(const [code,amount,affected] of [['gw_fild01',310,0],['gw_fild02',map('gw_fild02').amount,5],
+    ['mag_dun03',334,0],['mag_dun02',map('mag_dun02').amount,6],['nif_dun01',480,4]]){
+    const result=row(map(code),config(e));
+    assert.equal(result.shownAmount,amount,code);
+    assert.equal(result.affectedMonsters,affected,code);
+  }
 });
 test('November 2026 event uses published EXP, map-wide doubles and keeps unconfirmed bases',()=>{
   const e=SPOTLIGHT_EVENTS.find(x=>x.id==='2026-11-25_triple_exp_double_monster');
@@ -369,9 +416,9 @@ test('Defaults have no buffs, settings survive JSON and malformed values are rej
 test('Complete 2025 editions are registered once, sorted by start date, and retain all EXP columns',()=>{
   const data=JSON.parse(fs.readFileSync(path.join(root,'assets/data/spotlight-2025.json'),'utf8'));
   assert.deepEqual(data.events.map(e=>e.rules.length),[36,53,44]);
-  assert.equal(new Set(SPOTLIGHT_EVENTS.map(e=>e.id)).size,13);
+  assert.equal(new Set(SPOTLIGHT_EVENTS.map(e=>e.id)).size,14);
   assert.equal(SPOTLIGHT_EVENTS.filter(e=>e.id==='2025-12-03_unicorn').length,1);
-  assert.equal(sortedEvents(SPOTLIGHT_EVENTS)[0].id,'2026-11-25_triple_exp_double_monster');
+  assert.equal(sortedEvents(SPOTLIGHT_EVENTS)[0].id,'2026-12-17_triple_exp_double_monster');
   assert.equal(sortedEvents(SPOTLIGHT_EVENTS).at(-1).id,'2025-08-27_return');
   for(const e of data.events){
     assert.ok(fs.existsSync(path.join(root,e.image)));
@@ -472,6 +519,9 @@ test('Planning efficiency uses final EXP including party, level and race bonuses
 test('Every explicit Spotlight map exists; unmatched rows are limited to documented source conflicts',()=>{
   const exceptions=JSON.parse(fs.readFileSync(path.join(root,'assets/data/spotlight-coverage-exceptions.json'),'utf8'));
   const unmatched=[];
+  for(const e of SPOTLIGHT_EVENTS)for(const code of e.amountMaps||[]){
+    assert.ok(map(code),e.id+' missing Double Monster map '+code);
+  }
   for(const e of SPOTLIGHT_EVENTS)for(const r of e.rules){
     assert.ok(r.map==='*'||MAPS.some(m=>m.code===r.map),e.id+' missing map '+r.map);
     if(!MAPS.some(m=>(r.map==='*'||r.map===m.code)&&m.monsters.some(b=>spotlightRule(m,b,e)===r)))unmatched.push(e.id+':'+r.map+':'+r.name);
@@ -480,8 +530,8 @@ test('Every explicit Spotlight map exists; unmatched rows are limited to documen
 });
 test('Imported maps preserve complete normal populations, provenance, races, assets and weighted stats',()=>{
   const data=JSON.parse(fs.readFileSync(path.join(root,'assets/data/spotlight-maps.json'),'utf8'));
-  assert.equal(data.maps.length,78);
-  assert.equal(data.maps.reduce((s,m)=>s+m.monsters.length,0),479);
+  assert.equal(data.maps.length,82);
+  assert.equal(data.maps.reduce((s,m)=>s+m.monsters.length,0),498);
   for(const m of data.maps){
     assert.equal(MAPS.filter(x=>x.code===m.code).length,1);
     assert.equal(m.amount,m.monsters.reduce((s,b)=>s+b.amount,0));

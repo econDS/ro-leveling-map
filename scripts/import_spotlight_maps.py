@@ -102,7 +102,10 @@ def main():
     process.stdout.write(vm.runInContext('JSON.stringify({maps:MAPS.filter(m=>m.group!=="spotlight"),events:SPOTLIGHT_EVENTS})',c));"""
     catalog=json.loads(subprocess.run(['node','-e',export],cwd=SITE,capture_output=True,encoding='utf-8',check=True).stdout)
     existing={m['code'] for m in catalog['maps']}
-    codes=sorted({r['map'] for e in catalog['events'] for r in e['rules']} - existing - {'*'})
+    # Some maps (e.g. gw_fild01) only get Double Monster, without an EXP rule.
+    codes={r['map'] for e in catalog['events'] for r in e['rules']}
+    codes.update(code for e in catalog['events'] for code in e.get('amountMaps',[]))
+    codes=sorted(codes - existing - {'*'})
     maps=batch(read_map,codes)
     (CACHE/'spawns.json').write_text(json.dumps(maps,ensure_ascii=False,indent=2),encoding='utf-8')
     ids=sorted({m['id'] for row in maps.values() for m in row['monsters']})

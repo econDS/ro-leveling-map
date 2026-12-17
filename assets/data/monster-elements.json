@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-11-26",
+  "checkedOn": "2026-12-17",
   "sources": {
     "monsters": "https://www.divine-pride.net/database/monster/<id> (dp_region=thROG, element badge)",
     "table": "https://github.com/rathena/rathena/blob/master/db/re/attr_fix.yml",
@@ -2577,6 +2577,70 @@
     "ggt-daily:Bio Anolian": [
       "Water",
       3
+    ],
+    "1174": [
+      "Wind",
+      1
+    ],
+    "1018": [
+      "Wind",
+      1
+    ],
+    "1103": [
+      "Earth",
+      1
+    ],
+    "1060": [
+      "Earth",
+      1
+    ],
+    "2884": [
+      "Earth",
+      1
+    ],
+    "1256": [
+      "Dark",
+      2
+    ],
+    "1314": [
+      "Neutral",
+      2
+    ],
+    "2647": [
+      "Earth",
+      2
+    ],
+    "1316": [
+      "Earth",
+      2
+    ],
+    "1319": [
+      "Water",
+      2
+    ],
+    "1265": [
+      "Neutral",
+      3
+    ],
+    "1246": [
+      "Holy",
+      2
+    ],
+    "2737": [
+      "Neutral",
+      3
+    ],
+    "1249": [
+      "Neutral",
+      3
+    ],
+    "1248": [
+      "Neutral",
+      3
+    ],
+    "21302": [
+      "Dark",
+      4
     ]
   },
   "byMapName": {

@@ -8,11 +8,17 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file));
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const {isDataFile, normalizeCheckDate} = require('./data-refresh.cjs');
-test('theme rollout preserves all existing production bytes after two exact integration reversals', () => {
+test('theme rollout preserves production bytes with the December Double Monster tooling update', () => {
+  // Keep the original theme evidence. Pin the two tools that now include
+  // amountMaps even when a map has no corresponding EXP row.
+  const doubleMonsterTools = {
+    'scripts/import_spotlight_maps.py': '295069b86851fa3d94dc55b0891b0dab29c6e993361d9a4d3596398b1dde4acb',
+    'scripts/audit_spotlight.cjs': '6564d33b4405804b8bb45b8168e5dc9608c392bfeea235734dee1da69d79a6fd'
+  };
   for (const [file, digest] of Object.entries(require('../qa/nav-theme/production-baseline.json').files)) {
     if (isDataFile(file)) continue;
     const bytes = file === 'index.html' ? require('../qa/nav-theme/normalize.cjs')(read(file).toString()) : normalizeCheckDate(file, read(file));
-    assert.equal(hash(bytes), digest, file);
+    assert.equal(hash(bytes), doubleMonsterTools[file] ?? digest, file);
   }
 });
 test('nav 1.5.1 is the immutable Portal release with unchanged catalog and eight host semantic tokens', () => {

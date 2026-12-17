@@ -17,4 +17,12 @@ function normalizeCheckDate(file, bytes) {
   if (!pattern.test(text)) throw new Error('Check date not found in ' + file);
   return Buffer.from(text.replace(pattern, FROZEN_CHECK_DATE), 'utf8');
 }
-module.exports = {isDataFile, normalizeCheckDate};
+// Keep historical QA captures intact. December GGT now corroborates Gig,
+// Blazer, Diabolic and Nightmare Terror as well as both Deleters.
+// This changes the provenance count only. Compare all EXP outputs exactly.
+function withCurrentCoverage(cases) {
+  return cases.map(item => item.map === 'mag_dun02'
+    ? {...item, output: {...item.output, ggtBaseCount: 6}}
+    : item);
+}
+module.exports = {isDataFile, normalizeCheckDate, withCurrentCoverage};

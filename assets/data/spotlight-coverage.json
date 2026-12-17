@@ -1,6 +1,6 @@
 {
-  "mapCount": 150,
-  "addedMapCount": 78,
+  "mapCount": 154,
+  "addedMapCount": 82,
   "events": [
     {
       "id": "2025-12-03_unicorn",
@@ -102,6 +102,15 @@
       "unmatchedSpawns": []
     },
     {
+      "id": "2026-12-17_triple_exp_double_monster",
+      "sourceUrl": "https://ro.gnjoy.in.th/triple-exp-double-monster-event-17-december-2026/",
+      "ruleCount": 79,
+      "spawnCount": 0,
+      "missingMaps": [],
+      "unmatched": [],
+      "unmatchedSpawns": []
+    },
+    {
       "id": "2025-08-27_return",
       "sourceUrl": "https://ro.gnjoy.in.th/monster-spotlight-return-2025/",
       "ruleCount": 36,
@@ -120,6 +129,6 @@
       "unmatchedSpawns": []
     }
   ],
-  "checkedOn": "2026-11-25",
+  "checkedOn": "2026-12-17",
   "exceptions": []
 }

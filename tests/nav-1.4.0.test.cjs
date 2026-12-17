@@ -10,7 +10,7 @@ const baseline = require('../qa/nav-1.4.0/production-baseline.json');
 const release = path.join(root, 'assets/ro-suite/1.4.1');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const read = file => fs.readFileSync(path.join(root, file));
-const {isDataFile, normalizeCheckDate} = require('./data-refresh.cjs');
+const {isDataFile, normalizeCheckDate, withCurrentCoverage} = require('./data-refresh.cjs');
 test('nav 1.4.1 files are identical to the immutable Portal release', () => {
   const expected = require('../qa/nav-1.4.0/release-hashes.json');
   for (const [file, digest] of Object.entries(expected)) assert.equal(hash(fs.readFileSync(path.join(release, file))), digest, file);
@@ -39,5 +39,5 @@ test('every existing production file including first-run UI and old releases is 
 test('exact latest-main calculation, saved settings and serialization fixtures remain unchanged', () => {
   const script = baseline.repository.endsWith('/ro-leveling-map') ? 'tests/capture-leveling-baseline.cjs' : 'scripts/capture-ro-suite-baseline.cjs';
   const actual = JSON.parse(execFileSync(process.execPath, [script], {cwd: root, encoding: 'utf8'}));
-  assert.deepEqual(actual, require('../qa/nav-1.4.0/calculation-baseline.json'));
+  assert.deepEqual(actual, withCurrentCoverage(require('../qa/nav-1.4.0/calculation-baseline.json')));
 });

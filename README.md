@@ -55,7 +55,9 @@ Daily Dungeon 6th Anniversary 2026 เก็บไว้เป็นข้อม
 
 มีข้อมูล EP20 จำนวน 9 แมพจากประกาศ [RO Thailand: Episode 20 Map & Monster](https://ro.gnjoy.in.th/episode-20-the-immortal-map-monster/) และกิจกรรม EXP ปี 2025–2026 จากประกาศที่เกี่ยวข้อง ข้อมูลกิจกรรมที่หมดอายุยังเลือกดูได้ แต่ไม่ถูกใช้โดยอัตโนมัติ
 
-กิจกรรม [Triple EXP & Double Monster (25 พ.ย.–16 ธ.ค. 2026)](https://ro.gnjoy.in.th/triple-exp-double-monster-event-25-november-2026/) ถูกเลือกโดยอัตโนมัติระหว่างช่วงกิจกรรม: EXP ใช้ตัวเลขรายมอนจาก [ภาพตารางประกาศที่เก็บไว้](assets/spotlight/2026-11-25_triple_exp.png) ซึ่งมอน Lv23–211 ได้ ×3 และ Lv243–265 ได้ ×2; จำนวนเกิด ×2 ทุกมอนปกติใน `jor_ab01`, `jor_ab02`, `clock_01`, `jor_back3` ตามหัวข้อประกาศ ซึ่งไม่มีตัวเลขรายมอน; Shining Seaweed ใน `jor_tail` ใช้ Event EXP ตามภาพแต่คงฐาน No event เดิมเพราะแถวในภาพตรงกับ Ice Straw
+กิจกรรม [Triple EXP & Double Monster (17 ธ.ค. 2026 – 13 ม.ค. 2027)](https://ro.gnjoy.in.th/triple-exp-double-monster-event-17-december-2026/) ใช้ [ตาราง GGT ทั้งสองหน้าและภาพ Double Monster](assets/spotlight/2026-12-17_triple_exp.html) เฉพาะมอนที่ระบุ Lv25–215 ได้ ×3 และ Lv227–265 ได้ ×2 จาก Normal ในภาพ เพิ่มจำนวนมอน ×2 ที่ gw_fild01, mag_dun03 และ nif_dun01 คงฐาน No event ตามเดิม ดู [ผลเทียบและรายการรอพิสูจน์ในเกม](docs/Spotlight_Base_Audit_2026-12-17.md)
+
+กิจกรรม [Triple EXP & Double Monster (25 พ.ย.–16 ธ.ค. 2026)](https://ro.gnjoy.in.th/triple-exp-double-monster-event-25-november-2026/) ยังเลือกดูย้อนหลังได้ โดย EXP ใช้ตัวเลขรายมอนจาก [ภาพตารางประกาศที่เก็บไว้](assets/spotlight/2026-11-25_triple_exp.png) ซึ่งมอน Lv23–211 ได้ ×3 และ Lv243–265 ได้ ×2; จำนวนเกิด ×2 ทุกมอนปกติใน `jor_ab01`, `jor_ab02`, `clock_01`, `jor_back3` ตามหัวข้อประกาศ ซึ่งไม่มีตัวเลขรายมอน; Shining Seaweed ใน `jor_tail` ใช้ Event EXP ตามภาพแต่คงฐาน No event เดิมเพราะแถวในภาพตรงกับ Ice Straw
 
 รอบ [Triple EXP & Double Monster (21 ต.ค.–18 พ.ย. 2026)](https://ro.gnjoy.in.th/triple-exp-double-monster-21102026/) ยังเลือกดูได้: EXP ใช้ตัวเลขรายมอนจาก [ภาพตารางประกาศที่เก็บไว้](assets/spotlight/2026-10-21_triple_exp.jpg) ซึ่งมอน Lv17–189 ได้ ×3 และ Lv202–265 ได้ ×2; จำนวนเกิดใช้ค่ารายมอนใน 5 แมพจากประกาศ ไม่คูณสองทั้งเว็บ ภาพประกาศสลับชื่อ Flame Ghost / Ice Ghost ใน `gl_cas01_` เว็บจึงใช้ตาม EXP และเก็บชื่อที่พิมพ์ไว้ใน `sourceName`; Event EXP ของ `ra_pol01` (×4 จากฐาน No event) ตรวจกับการล่าในเกมแล้ว รอบก่อนหน้า [23 ก.ย.–21 ต.ค. 2026](https://ro.gnjoy.in.th/triple-exp-double-monster-event-23-sep-2026/) ยังเลือกดูได้
 
@@ -65,7 +67,7 @@ Daily Dungeon 6th Anniversary 2026 เก็บไว้เป็นข้อม
 
 ## แผนที่กิจกรรม
 
-เพิ่มแมพที่ระบุในกิจกรรมปี 2025–2026 ที่มีในคลัง รวม 78 แมพใหม่ พร้อม EXP ปกติช่วงไม่มีกิจกรรม, มอนปกติทั้งแมพ และรูป เช่น Illusion of Luanda, Einbech Mine 3F, Ancient Odin’s Temple และ Geffen Dungeon Floor 2 รวมเว็บมี 149 แมพ (Daily Dungeon ย้อนหลัง 6 แมพซ่อนเป็นค่าเริ่มต้น)
+เพิ่มแมพที่ระบุในกิจกรรมปี 2025–2026 ที่มีในคลัง รวม 82 แมพใหม่ พร้อม EXP ปกติช่วงไม่มีกิจกรรม, มอนปกติทั้งแมพ และรูป เช่น Illusion of Luanda, Einbech Mine 3F, Ancient Odin’s Temple และ Geffen Dungeon Floor 2 รวมเว็บมี 154 แมพ (Daily Dungeon ย้อนหลัง 6 แมพซ่อนเป็นค่าเริ่มต้น)
 
 Illusion of Luanda แสดงมอนสเตอร์ปกติทั้งแผนที่ 6 ชนิดในตารางเดียวเพื่อเทียบข้อมูลได้ครบ; Spotlight ที่ประกาศจะเพิ่มเฉพาะมอนสเตอร์ที่อยู่ในรายการกิจกรรม และ MVP จะแสดงเป็นข้อมูลประกอบแต่ไม่รวมค่าเฉลี่ย EXP
 

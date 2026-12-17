@@ -11,7 +11,7 @@ const report=vm.runInContext(`({
     const spawns=e.spawnCounts||[];
     return {
       id:e.id,sourceUrl:e.sourceUrl,ruleCount:e.rules.length,spawnCount:spawns.length,
-      missingMaps:[...new Set([...e.rules,...spawns].flatMap(r=>[r.map,...(r.additionalMaps||[])]))]
+      missingMaps:[...new Set([...e.rules,...spawns].flatMap(r=>[r.map,...(r.additionalMaps||[])]).concat(e.amountMaps||[]))]
         .filter(code=>code!=='*'&&!MAPS.some(m=>m.code===code)),
       unmatched:e.rules.flatMap(r=>[r.map,...(r.additionalMaps||[])].filter(code=>!MAPS.some(m=>(code==='*'||code===m.code)&&
         m.monsters.some(b=>spotlightRule(m,b,e)===r))).map(code=>({map:code,name:r.name}))),
@@ -26,7 +26,7 @@ const actual=new Set(report.events.flatMap(e=>e.unmatched.map(r=>e.id+':'+r.map+
 if(report.events.some(e=>e.missingMaps.length||e.unmatchedSpawns.length)||
   actual.size!==keys.size||[...actual].some(k=>!keys.has(k)))
   throw new Error('Unexpected event coverage gap: '+JSON.stringify(report));
-report.checkedOn='2026-11-25';report.exceptions=exceptions;
+report.checkedOn='2026-12-17';report.exceptions=exceptions;
 fs.writeFileSync(path.join(root,'assets/data/spotlight-coverage.json'),JSON.stringify(report,null,2)+'\n');
 fs.writeFileSync(path.join(root,'assets/data/spotlight-coverage.js'),
   '// Known conflicts between official event rows and reference map populations.\nconst SPOTLIGHT_COVERAGE_EXCEPTIONS = '+JSON.stringify(exceptions,null,2)+';\n');

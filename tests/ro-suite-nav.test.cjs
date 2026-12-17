@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
-const {isDataFile, normalizeCheckDate} = require('./data-refresh.cjs');
+const {isDataFile, normalizeCheckDate, withCurrentCoverage} = require('./data-refresh.cjs');
 const read = file => { const bytes=normalizeCheckDate(file,fs.readFileSync(path.join(root,file))); if(file==='index.html')return Buffer.from(require('../qa/nav-1.4.0/normalize.cjs')(bytes.toString())); if(file!=='assets/ui.js')return bytes; let text=bytes.toString(); for(const [before,after]of require('../qa/first-run/ui-copy-changes.json'))text=text.replace(after,before); return Buffer.from(text); };
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const release = 'assets/ro-suite/1.3.0/';
@@ -46,7 +46,7 @@ test('Reviewed graph edits preserve navigation integration and every other origi
 });
 test('Calculation inputs, all recorded numeric outputs and existing share hashes equal pre-edit fixtures', () => {
   const actual = execFileSync(process.execPath, ['tests/capture-leveling-baseline.cjs'], {cwd: root, encoding: 'utf8'});
-  assert.deepEqual(JSON.parse(actual), JSON.parse(read('docs/qa/ro-suite-nav/calculation-baseline.json')));
+  assert.deepEqual(JSON.parse(actual), withCurrentCoverage(JSON.parse(read('docs/qa/ro-suite-nav/calculation-baseline.json'))));
 });
 test('Embedded catalog keeps Leveling identity and Grade & Refine planned without a launch URL', () => {
   const catalog = JSON.parse(read(release + 'catalog.snapshot.json'));
